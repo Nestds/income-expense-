@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกรายรับ-รายจ่าย</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>ระบบบันทึกรายรับ-รายจ่าย</h1>
+        <div class="summary">
+
+            <div class="box income-box">
+                <h3>รายรับรวม</h3>
+                <p id="income">0 บาท</p>
+            </div>
+
+            <div class="box expense-box">
+                <h3>รายจ่ายรวม</h3>
+                <p id="expense">0 บาท</p>
+            </div>
+
+            <div class="box balance-box">
+                <h3>ยอดคงเหลือ</h3>
+                <p id="balance">0 บาท</p>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>เพิ่มรายการ</h2>
+
+            <form id="transactionForm">
+
+                <label>ชื่อรายการ</label>
+                <input
+                    type="text"
+                    id="title"
+                    maxlength="50"
+                    required
+                    placeholder="เช่น ค่าอาหาร"
+                >
+
+                <label>จำนวนเงิน</label>
+                <input
+                    type="number"
+                    id="amount"
+                    min="1"
+                    required
+                    placeholder="จำนวนเงิน"
+                >
+
+                <label>วันที่</label>
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+                <label>เวลา</label>
+                <input
+                    type="time"
+                    id="time"
+                >
+
+                <label>ประเภท</label>
+                <select id="type" required>
+                    <option value="">เลือกประเภท</option>
+                    <option value="income">รายรับ</option>
+                    <option value="expense">รายจ่าย</option>
+                </select>
+
+                <div class="buttons">
+                    <button type="submit">เพิ่มรายการ</button>
+                    <button type="reset" class="cancel">ยกเลิก</button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="list-title">
+                <div>
+                    <h2>รายการทั้งหมด</h2>
+                    <p>รายการรายรับและรายจ่าย</p>
+                </div>
+
+                <button id="deleteAll" class="delete-all">
+                    ลบทั้งหมด
+                </button>
+            </div>
+
+
+            <div class="search">
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="ค้นหารายการ..."
+                >
+
+                <select id="filterType">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="income">รายรับ</option>
+                    <option value="expense">รายจ่าย</option>
+                </select>
+            </div>
+
+
+            <ul id="transactionList"></ul>
+
+        </div>
+
+    </div>
+    
+ <script src="script.js"></script>
+</body>
+</html>
